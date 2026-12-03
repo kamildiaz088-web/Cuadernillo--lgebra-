@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#193653">
+<title>Cuadernillo interactivo | Jerarquía de operaciones</title>
+<style>
+:root{
+  --navy:#193653;--blue:#2d79a8;--teal:#178c85;--gold:#c58a22;
+  --ink:#1f2933;--muted:#5b6770;--paper:#ffffff;--pale:#eef4f8;
+  --pale-teal:#eaf5f3;--pale-gold:#fbf4e6;--line:#d5e0e7;
+  --good:#26734d;--good-bg:#eaf6ef;--bad:#a13d38;--bad-bg:#fff0ee;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f8;color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.5}
+header{background:var(--navy);color:white;padding:28px 18px 24px}
+.wrap{max-width:900px;margin:0 auto}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:#bfe6e1}
+h1{margin:8px 0 8px;font-size:clamp(1.8rem,5vw,2.7rem);line-height:1.1}
+header p{margin:0;max-width:680px;color:#e6eef4}
+.meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.tag{border:1px solid #7891a5;border-radius:30px;padding:5px 11px;font-size:.82rem}
+.team{display:grid;gap:3px;margin-top:17px;padding-top:12px;border-top:1px solid #7891a5;font-size:.9rem;color:#edf4f8}
+.team strong{color:#bfe6e1;margin-bottom:2px}
+main{max-width:900px;margin:20px auto 60px;padding:0 14px}
+.intro,.section,.scorebox{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:18px;margin-bottom:16px;box-shadow:0 3px 12px #1936530a}
+.intro h2,.section h2{margin:0 0 7px;color:var(--navy)}
+h2{font-size:1.25rem}
+h3{margin:14px 0 6px;font-size:1rem;color:var(--navy)}
+.small{font-size:.9rem;color:var(--muted)}
+.guide{margin:13px 0 0;padding:14px 16px 14px 38px;background:var(--pale);border-radius:11px}
+.guide li{padding:4px 0;font-size:.94rem}
+.guide b{color:var(--navy)}
+.example{margin-top:11px;padding:11px 13px;border-left:4px solid var(--teal);background:var(--pale-teal);border-radius:7px;font-size:.92rem}
+.progressrow{display:flex;align-items:center;gap:12px;margin-top:14px}
+progress{width:100%;height:12px;accent-color:var(--teal)}
+.progressrow span{white-space:nowrap;font-weight:700;color:var(--navy);font-size:.9rem}
+.task{border-top:1px solid var(--line);padding:14px 0}
+.task:first-of-type{border-top:0}
+.task p{margin:0 0 9px}
+.expr{display:inline-block;background:var(--pale);border-radius:8px;padding:7px 10px;color:var(--navy);font-weight:700;font-size:1.05rem}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:9px 0}
+.choice{display:flex;align-items:flex-start;gap:8px;border:1px solid var(--line);border-radius:9px;padding:10px;cursor:pointer;background:white}
+.choice:has(input:checked){border-color:var(--teal);background:var(--pale-teal)}
+.choice input{margin-top:4px;accent-color:var(--teal)}
+input[type="text"],input[type="number"],select,textarea{
+  width:100%;max-width:320px;border:1px solid #aebfcb;border-radius:8px;padding:10px 11px;
+  font:inherit;font-size:1rem;background:white;color:var(--ink)
+}
+select{max-width:360px}
+label.field{display:block;margin:8px 0}
+.field span{display:block;font-size:.87rem;color:var(--muted);margin-bottom:4px}
+.feedback{display:none;margin-top:8px;padding:9px 11px;border-radius:8px;font-size:.91rem}
+.feedback.show{display:block}
+.feedback.ok{background:var(--good-bg);color:var(--good)}
+.feedback.no{background:var(--bad-bg);color:var(--bad)}
+.btnrow{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+button{border:0;border-radius:9px;padding:11px 16px;font:700 .95rem Arial;cursor:pointer}
+.primary{background:var(--navy);color:white}
+.secondary{background:var(--pale);color:var(--navy)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #80b8d5;outline-offset:2px}
+.notice{padding:11px 13px;background:var(--pale-gold);border-radius:9px;margin-top:10px;font-size:.9rem}
+.scorebox{background:var(--pale-teal);border-color:#b9dcd6}
+.scorebox strong{color:var(--navy)}
+.hidden{display:none}
+details{margin-top:12px}
+summary{cursor:pointer;color:var(--navy);font-weight:700}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:10px 20px 35px}
+@media(max-width:620px){
+ .guide{grid-template-columns:repeat(2,1fr)}
+ .options{grid-template-columns:1fr}
+ main{padding:0 10px}
+ .intro,.section,.scorebox{padding:15px}
+}
+@media print{
+ body{background:white}
+ header{background:white;color:var(--navy);border-bottom:2px solid var(--navy)}
+ header p,.eyebrow{color:var(--ink)}
+ .tag{border-color:var(--line)}
+ button,.progressrow,footer{display:none!important}
+ .section,.intro,.scorebox{box-shadow:none;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="eyebrow">Proyecto Aula · Álgebra · Grupo 1IM6</div>
+  <h1>Cuadernillo interactivo<br>Jerarquía de operaciones</h1>
+  <p>Practica, responde desde tu celular y revisa tus resultados. Cada actividad te ayuda a entender el procedimiento, no solo a memorizar respuestas.</p>
+  <div class="team" aria-label="Integrantes del proyecto">
+   <strong>Integrantes del Proyecto Aula</strong>
+   <span>Aguilar Velázquez Pablo Alfonso</span>
+   <span>Ruiz Mitre Zoe Alejandra</span>
+   <span>Díaz Martínez Melany Kamil</span>
+  </div>
+  <div class="meta"><span class="tag">Actividades autocorregibles</span><span class="tag">Para celular o computadora</span><span class="tag">A tu propio ritmo</span></div>
+ </div>
+</header>
+<main>
+ <section class="intro">
+  <h2>Antes de empezar</h2>
+  <p class="small">La jerarquía de operaciones indica qué se resuelve primero para que todos obtengamos el mismo resultado. Lee estas reglas antes de comenzar:</p>
+  <ol class="guide">
+   <li><b>Signos de agrupación:</b> resuelve primero lo que está dentro de los paréntesis, corchetes o llaves, comenzando por el signo que esté más adentro.</li>
+   <li><b>Potencias y raíces:</b> resuelve las que aparezcan después de los signos de agrupación.</li>
+   <li><b>Multiplicaciones y divisiones:</b> tienen la misma prioridad; resuelve de izquierda a derecha.</li>
+   <li><b>Sumas y restas:</b> también tienen la misma prioridad; resuelve de izquierda a derecha.</li>
+  </ol>
+  <div class="example"><b>Ejemplo:</b> en <b>6 + 2 × 5</b>, primero se multiplica (2 × 5 = 10) y después se suma (6 + 10 = 16). Si hay paréntesis, se resuelve primero su contenido.</div>
+  <label class="field"><span>Nombre (opcional)</span><input id="studentName" type="text" placeholder="Escribe tu nombre"></label>
+  <div class="notice"><b>Cómo usar este cuadernillo:</b> contesta todas las preguntas de una actividad y toca su botón <b>Comprobar actividad</b>. Verás cuáles están bien, cuál era la respuesta correcta y una explicación. Puedes corregir tus respuestas y comprobar otra vez.</div>
+  <div class="progressrow"><progress id="progress" max="29" value="0"></progress><span id="progressText">0 de 29</span></div>
+ </section>
+
+ <section class="section" id="activity1">
+  <h2>Actividad 1 · ¿Qué va primero?</h2>
+  <p class="small">Selecciona la operación que debes resolver primero en cada expresión. No necesitas calcular toda la operación.</p>
+  <div class="task" data-id="a1q1" data-answer="Multiplicación" data-explain="La multiplicación tiene prioridad sobre la suma: primero 2 × 5.">
+   <p><b>1.</b> <span class="expr">7 + 2 × 5</span></p>
+   <select><option value="">Elige una opción</option><option>Suma</option><option>Multiplicación</option><option>Resta</option></select>
+   <div class="feedback"></div>
+  </div>
+  <div class="task" data-id="a1q2" data-answer="División" data-explain="División y multiplicación tienen la misma prioridad; se empieza por la que aparece más a la izquierda.">
+   <p><b>2.</b> <span class="expr">24 ÷ 6 × 3</span></p>
+   <select><option value="">Elige una opción</option><option>Multiplicación</option><option>División</option><option>Suma</option></select>
+   <div class="feedback"></div>
+  </div>
+  <div class="task" data-id="a1q3" data-answer="Paréntesis" data-explain="Primero se resuelve lo que está dentro del paréntesis: 9 − 4.">
+   <p><b>3.</b> <span class="expr">(9 − 4)² + 6</span></p>
+   <select><option value="">Elige una opción</option><option>Potencia</option><option>Suma</option><option>Paréntesis</option></select>
+   <div class="feedback"></div>
+  </div>
+  <div class="task" data-id="a1q4" data-answer="Paréntesis" data-explain="Antes de dividir o sumar, resuelve el paréntesis (3 × 2).">
+   <p><b>4.</b> <span class="expr">36 ÷ (3 × 2) + 4²</span></p>
+   <select><option value="">Elige una opción</option><option>División</option><option>Paréntesis</option><option>Potencia</option></select>
+   <div class="feedback"></div>
+  </div>
+  <div class="task" data-id="a1q5" data-answer="División" data-explain="La división tiene prioridad sobre la resta y la suma: primero 12 ÷ 3.">
+   <p><b>5.</b> <span class="expr">18 − 12 ÷ 3 + 2</span></p>
+   <select><option value="">Elige una opción</option><option>Resta</option><option>Suma</option><option>División</option></select>
+   <div class="feedback"></div>
+  </div>
+  <div class="btnrow"><button class="primary" data-check="activity1">Comprobar actividad 1</button></div>
+ </section>
+
+ <section class="section" id="activity2">
+  <h2>Actividad 2 · Selecciona el resultado</h2>
+  <p class="small">Toca una respuesta en cada pregunta. Después comprueba tus elecciones.</p>
+  <div class="task" data-id="a2q1" data-answer="B" data-explain="Primero 2 × 5 = 10; después 6 + 10 = 16.">
+   <p><b>1.</b> ¿Cuál es el resultado de <span class="expr">6 + 2 × 5</span>?</p>
+   <div class="options">
+    <label class="choice"><input type="radio" name="a2q1" value="A"> A) 40</label>
+    <label class="choice"><input type="radio" name="a2q1" value="B"> B) 16</label>
+    <label class="choice"><input type="radio" name="a2q1" value="C"> C) 20</label>
+    <label class="choice"><input type="radio" name="a2q1" value="D"> D) 30</label>
+   </div><div class="feedback"></div>
+  </div>
+  <div class="task" data-id="a2q2" data-answer="B" data-explain="De izquierda a derecha: 30 ÷ 5 = 6; 6 × 2 = 12.">
+   <p><b>2.</b> ¿Cuánto vale <span class="expr">30 ÷ 5 × 2</span>?</p>
+   <div class="options">
+    <label class="choice"><input type="radio" name="a2q2" value="A"> A) 3</label>
+    <label class="choice"><input type="radio" name="a2q2" value="B"> B) 12</label>
+    <label class="choice"><input type="radio" name="a2q2" value="C"> C) 6</label>
+    <label class="choice"><input type="radio" name="a2q2" value="D"> D) 15</label>
+   </div><div class="feedback"></div>
+  </div>
+  <div class="task" data-id="a2q3" data-answer="B" data-explain="Primero 8 − 3 = 5; después 5² = 25.">
+   <p><b>3.</b> ¿Cuál es el resultado de <span class="expr">(8 − 3)²</span>?</p>
+   <div class="options">
+    <label class="choice"><input type="radio" name="a2q3" value="A"> A) 13</label>
+    <label class="choice"><input type="radio" name="a2q3" value="B"> B) 25</label>
+    <label class="choice"><input type="radio" name="a2q3" value="C"> C) 5</label>
+    <label class="choice"><input type="radio" name="a2q3" value="D"> D) 64</label>
+   </div><div class="feedback"></div>
+  </div>
+  <div class="task" data-id="a2q4" data-answer="A" data-explain="Primero 8 ÷ 2 = 4; después 20 − 4 + 1 = 17.">
+   <p><b>4.</b> Resuelve <span class="expr">20 − 8 ÷ 2 + 1</span>.</p>
+   <div class="options">
+    <label class="choice"><input type="radio" name="a2q4" value="A"> A) 17</label>
+    <label class="choice"><input type="radio" name="a2q4" value="B"> B) 7</label>
+    <label class="choice"><input type="radio" name="a2q4" value="C"> C) 13</label>
+    <label class="choice"><input type="radio" name="a2q4" value="D"> D) 10</label>
+   </div><div class="feedback"></div>
+  </div>
+  <div class="btnrow"><button class="primary" data-check="activity2">Comprobar actividad 2</button></div>
+ </section>
+
+ <section class="section" id="activity3">
+  <h2>Actividad 3 · Detectives de errores</h2>
+  <p class="small">Alguien resolvió mal cada expresión. Identifica la explicación que corrige el error.</p>
+  <div class="task" data-id="a3q1" data-answer="B" data-explain="La multiplicación va antes que la suma: 8 + 2 × 6 = 8 + 12 = 20.">
+   <p><b>Caso 1.</b> Una persona escribió: <span class="expr">8 + 2 × 6 = 10 × 6 = 60</span></p>
+   <div class="options">
+    <label class="choice"><input type="radio" name="a3q1" value="A"> Primero se suma porque aparece a la izquierda.</label>
+    <label class="choice"><input type="radio" name="a3q1" value="B"> Primero se multiplica; la suma va después.</label>
+   </div><div class="feedback"></div>
+  </div>
+  <div class="task" data-id="a3q2" data-answer="A" data-explain="Multiplicación y división tienen igual prioridad y se resuelven de izquierda a derecha: 30 ÷ 5 × 2 = 6 × 2 = 12.">
+   <p><b>Caso 2.</b> Una persona escribió: <span class="expr">30 ÷ 5 × 2 = 30 ÷ 10 = 3</span></p>
+   <div class="options">
+    <label class="choice"><input type="radio" name="a3q2" value="A"> Se resuelve de izquierda a derecha: primero 30 ÷ 5.</label>
+    <label class="choice"><input type="radio" name="a3q2" value="B"> Siempre se multiplica antes de dividir.</label>
+   </div><div class="feedback"></div>
+  </div>
+  <div class="task" data-id="a3q3" data-answer="B" data-explain="Primero se resuelve el paréntesis: (9 − 4)² = 5² = 25.">
+   <p><b>Caso 3.</b> Una persona cambió <span class="expr">(9 − 4)²</span> por 9 − 4².</p>
+   <div class="options">
+    <label class="choice"><input type="radio" name="a3q3" value="A"> Está bien porque la potencia siempre va primero.</label>
+    <label class="choice"><input type="radio" name="a3q3" value="B"> Primero se resuelve todo lo que está dentro del paréntesis.</label>
+   </div><div class="feedback"></div>
+  </div>
+  <div class="task" data-id="a3q4" data-answer="A" data-explain="Suma y resta tienen igual prioridad: 18 − 4 = 14; 14 + 3 = 17.">
+   <p><b>Caso 4.</b> Una persona escribió: <span class="expr">18 − 4 + 3 = 18 − 7</span></p>
+   <div class="options">
+    <label class="choice"><input type="radio" name="a3q4" value="A"> Se resuelve de izquierda a derecha: primero 18 − 4.</label>
+    <label class="choice"><input type="radio" name="a3q4" value="B"> Siempre se suma antes de restar.</label>
+   </div><div class="feedback"></div>
+  </div>
+  <div class="btnrow"><button class="primary" data-check="activity3">Comprobar actividad 3</button></div>
+ </section>
+
+ <section class="section" id="activity4">
+  <h2>Actividad 4 · Resuelve paso a paso</h2>
+  <p class="small">Escribe solamente el resultado final. Al comprobar, aparecerá el procedimiento para que compares tus pasos.</p>
+  <div class="task" data-id="a4q1" data-answer="32" data-explain="3 × 6 = 18; después 14 + 18 = 32.">
+   <p><b>a)</b> <span class="expr">14 + 3 × 6</span></p>
+   <label class="field"><span>Resultado</span><input type="number" inputmode="numeric" step="1" placeholder="Escribe el resultado"></label><div class="feedback"></div>
+  </div>
+  <div class="task" data-id="a4q2" data-answer="13" data-explain="42 ÷ 7 = 6; 6 × 3 = 18; 18 − 5 = 13.">
+   <p><b>b)</b> <span class="expr">42 ÷ 7 × 3 − 5</span></p>
+   <label class="field"><span>Resultado</span><input type="number" inputmode="numeric" step="1" placeholder="Escribe el resultado"></label><div class="feedback"></div>
+  </div>
+  <div class="task" data-id="a4q3" data-answer="29" data-explain="8 − 3 = 5; 2² = 4; 5 × 5 + 4 = 25 + 4 = 29.">
+   <p><b>c)</b> <span class="expr">5 × (8 − 3) + 2²</span></p>
+   <label class="field"><span>Resultado</span><input type="number" inputmode="numeric" step="1" placeholder="Escribe el resultado"></label><div class="feedback"></div>
+  </div>
+  <div class="task" data-id="a4q4" data-answer="13" data-explain="3 + 1 = 4; 2 × 4 = 8; 48 ÷ 8 = 6; 6 + 7 = 13.">
+   <p><b>d)</b> <span class="expr">48 ÷ [2 × (3 + 1)] + 7</span></p>
+   <label class="field"><span>Resultado</span><input type="number" inputmode="numeric" step="1" placeholder="Escribe el resultado"></label><div class="feedback"></div>
+  </div>
+  <div class="btnrow"><button class="primary" data-check="activity4">Comprobar actividad 4</button></div>
+ </section>
+
+ <section class="section" id="activity5">
+  <h2>Actividad 5 · Descubre el número que falta</h2>
+  <p class="small">Escribe el número que completa correctamente cada igualdad.</p>
+  <div class="task" data-id="a5q1" data-answer="3" data-explain="9 + 3 × 2 = 9 + 6 = 15.">
+   <p><b>1.</b> <span class="expr">9 + □ × 2 = 15</span></p>
+   <input type="number" inputmode="numeric" placeholder="Número que falta"><div class="feedback"></div>
+  </div>
+  <div class="task" data-id="a5q2" data-answer="5" data-explain="12 − 4 = 8; 8 × 5 = 40.">
+   <p><b>2.</b> <span class="expr">(12 − 4) × □ = 40</span></p>
+   <input type="number" inputmode="numeric" placeholder="Número que falta"><div class="feedback"></div>
+  </div>
+  <div class="task" data-id="a5q3" data-answer="5" data-explain="30 ÷ 5 + 2 = 6 + 2 = 8.">
+   <p><b>3.</b> <span class="expr">30 ÷ □ + 2 = 8</span></p>
+   <input type="number" inputmode="numeric" placeholder="Número que falta"><div class="feedback"></div>
+  </div>
+  <div class="task" data-id="a5q4" data-answer="5" data-explain="2³ = 8; 8 + 5 = 13.">
+   <p><b>4.</b> <span class="expr">2³ + □ = 13</span></p>
+   <input type="number" inputmode="numeric" placeholder="Número que falta"><div class="feedback"></div>
+  </div>
+  <div class="btnrow"><button class="primary" data-check="activity5">Comprobar actividad 5</button></div>
+ </section>
+
+ <section class="section" id="activity6">
+  <h2>Actividad 6 · Relaciona expresión y resultado</h2>
+  <p class="small">Selecciona el resultado correcto para cada expresión.</p>
+  <div class="task" data-id="a6q1" data-answer="18" data-explain="4 × 3 = 12; 6 + 12 = 18.">
+   <p><b>1.</b> <span class="expr">6 + 4 × 3</span></p>
+   <select><option value="">Elige el resultado</option><option>6</option><option>18</option><option>24</option><option>30</option></select><div class="feedback"></div>
+  </div>
+  <div class="task" data-id="a6q2" data-answer="30" data-explain="6 + 4 = 10; 10 × 3 = 30.">
+   <p><b>2.</b> <span class="expr">(6 + 4) × 3</span></p>
+   <select><option value="">Elige el resultado</option><option>6</option><option>18</option><option>24</option><option>30</option></select><div class="feedback"></div>
+  </div>
+  <div class="task" data-id="a6q3" data-answer="24" data-explain="36 ÷ 3 = 12; 12 × 2 = 24.">
+   <p><b>3.</b> <span class="expr">36 ÷ 3 × 2</span></p>
+   <select><option value="">Elige el resultado</option><option>6</option><option>18</option><option>24</option><option>30</option></select><div class="feedback"></div>
+  </div>
+  <div class="task" data-id="a6q4" data-answer="6" data-explain="3 × 2 = 6; 36 ÷ 6 = 6.">
+   <p><b>4.</b> <span class="expr">36 ÷ (3 × 2)</span></p>
+   <select><option value="">Elige el resultado</option><option>6</option><option>18</option><option>24</option><option>30</option></select><div class="feedback"></div>
+  </div>
+  <div class="btnrow"><button class="primary" data-check="activity6">Comprobar actividad 6</button></div>
+ </section>
+
+ <section class="section" id="activity7">
+  <h2>Actividad 7 · Matemáticas en la vida diaria</h2>
+  <p class="small">Lee cada situación, plantea la operación y escribe la respuesta numérica.</p>
+  <div class="task" data-id="a7q1" data-answer="68" data-explain="3 × 18 = 54 y 2 × 7 = 14; 54 + 14 = $68.">
+   <p><b>1. Material para el salón.</b> Se compran 3 cuadernos de $18 cada uno y 2 plumas de $7 cada una. ¿Cuánto se paga en total?</p>
+   <input type="number" inputmode="numeric" placeholder="Total en pesos"><div class="feedback"></div>
+  </div>
+  <div class="task" data-id="a7q2" data-answer="11" data-explain="36 ÷ 4 = 9; después 9 + 2 = 11 hojas por equipo.">
+   <p><b>2. Organización de equipos.</b> Hay 36 hojas para repartir por igual entre 4 equipos. Después, cada equipo recibe 2 hojas extra. ¿Cuántas hojas tendrá cada equipo?</p>
+   <input type="number" inputmode="numeric" placeholder="Hojas por equipo"><div class="feedback"></div>
+  </div>
+  <div class="task" data-id="a7q3" data-answer="42" data-explain="5 × 12 = 60; 60 − 18 = $42.">
+   <p><b>3. Ahorro del grupo.</b> Cinco alumnos aportan $12 cada uno. Del total se gastan $18 en material. ¿Cuánto dinero queda?</p>
+   <input type="number" inputmode="numeric" placeholder="Dinero que queda en pesos"><div class="feedback"></div>
+  </div>
+  <div class="btnrow"><button class="primary" data-check="activity7">Comprobar actividad 7</button></div>
+ </section>
+
+ <section class="section" id="activity8">
+  <h2>Actividad 8 · Reto final</h2>
+  <p class="small">Combina todas las reglas. Resuelve con calma y escribe el resultado final.</p>
+  <p><span class="expr">60 ÷ {2 × [3 + (5 − 2)]} + 4²</span></p>
+  <div class="task" data-id="a8q1" data-answer="21" data-explain="5 − 2 = 3; 3 + 3 = 6; 2 × 6 = 12; 60 ÷ 12 = 5; 4² = 16; 5 + 16 = 21.">
+   <label class="field"><span>¿Cuál es el resultado final?</span><input type="number" inputmode="numeric" placeholder="Escribe tu resultado"></label>
+   <div class="feedback"></div>
+  </div>
+  <div class="btnrow"><button class="primary" data-check="activity8">Comprobar reto final</button></div>
+ </section>
+
+ <section class="section">
+  <h2>Cierre · ¿Qué necesitas reforzar?</h2>
+  <p class="small">Marca las habilidades que ya puedes realizar con seguridad. Esto te ayuda a reconocer dónde necesitas practicar más.</p>
+  <label class="choice"><input type="checkbox"> Identifico qué operación tiene prioridad.</label>
+  <label class="choice"><input type="checkbox"> Resuelvo primero los signos de agrupación.</label>
+  <label class="choice"><input type="checkbox"> Resuelvo correctamente potencias y raíces.</label>
+  <label class="choice"><input type="checkbox"> Respeto el orden de izquierda a derecha cuando corresponde.</label>
+  <label class="choice"><input type="checkbox"> Puedo explicar los pasos de mi procedimiento.</label>
+  <div class="notice"><b>Recuerda:</b> equivocarse no significa que no puedas aprender. Revisa el procedimiento, vuelve a intentarlo y pide apoyo cuando lo necesites.</div>
+ </section>
+
+ <section class="scorebox">
+  <h2>Tu avance</h2>
+  <p id="scoreMessage">Aún no has comprobado respuestas. ¡Comienza con la primera actividad!</p>
+  <p><strong id="scoreValue">0</strong> respuestas correctas comprobadas de <strong>29</strong>.</p>
+  <div class="btnrow">
+   <button class="secondary" data-action="reset">Reiniciar actividades</button>
+   <button class="secondary" data-action="print">Imprimir (opcional)</button>
+  </div>
+  <details><summary>¿Cómo se calcula el avance?</summary><p class="small">Cada ejercicio comprobado correctamente suma un punto. Puedes volver a intentarlo después de leer la explicación; tu avance se actualizará al comprobar de nuevo.</p></details>
+ </section>
+</main>
+<footer>Proyecto Aula · Recurso de apoyo para aprender álgebra y prevenir la reprobación.</footer>
+<script>
+(() => {
+  'use strict';
+  const completed = new Set();
+  const totalQuestions = document.querySelectorAll('.task[data-answer]').length;
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+
+  function getValue(task) {
+    const select = $('select', task);
+    if (select) return select.value.trim();
+    const checked = $('input[type="radio"]:checked', task);
+    if (checked) return checked.value.trim();
+    const field = $('input[type="number"], input[type="text"]', task);
+    return field ? field.value.trim() : '';
+  }
+
+  function feedback(task, type, message) {
+    const box = $('.feedback', task);
+    if (!box) return;
+    box.className = `feedback show ${type}`;
+    box.textContent = message;
+  }
+
+  function updateProgress(message) {
+    const count = completed.size;
+    $('#progress').max = totalQuestions;
+    $('#progress').value = count;
+    $('#progressText').textContent = `${count} de ${totalQuestions}`;
+    $('#scoreValue').textContent = count;
+    if (message) $('#scoreMessage').textContent = message;
+    else if (count === totalQuestions) $('#scoreMessage').textContent = `¡Excelente! Respondiste correctamente las ${totalQuestions} preguntas.`;
+    else $('#scoreMessage').textContent = `Llevas ${count} de ${totalQuestions} respuestas correctas. ¡Sigue avanzando!`;
+  }
+
+  function checkSection(id) {
+    const section = document.getElementById(id);
+    if (!section) return;
+    const tasks = $$('.task[data-answer]', section);
+    let correct = 0, unanswered = 0, firstToReview = null;
+
+    tasks.forEach(task => {
+      const value = getValue(task);
+      const expected = task.dataset.answer.trim();
+      const explanation = task.dataset.explain || 'Revisa el orden de las operaciones y vuelve a intentarlo.';
+      if (value === '') {
+        unanswered++;
+        completed.delete(task.dataset.id);
+        feedback(task, 'no', 'Te falta responder. Contesta y vuelve a comprobar.');
+        if (!firstToReview) firstToReview = task;
+        return;
+      }
+      // Compare numeric answers numerically, so 16, 16.0 and 16,0 are accepted.
+      const numericValue = Number(value.replace(',', '.'));
+      const numericExpected = Number(expected.replace(',', '.'));
+      const isNumeric = Number.isFinite(numericValue) && Number.isFinite(numericExpected);
+      const ok = isNumeric ? Math.abs(numericValue - numericExpected) < 1e-9 : value.toLowerCase() === expected.toLowerCase();
+      if (ok) {
+        correct++;
+        completed.add(task.dataset.id);
+        feedback(task, 'ok', `¡Correcto! ${explanation}`);
+      } else {
+        completed.delete(task.dataset.id);
+        feedback(task, 'no', `Tu respuesta: ${value}. Respuesta correcta: ${expected}. ${explanation}`);
+        if (!firstToReview) firstToReview = task;
+      }
+    });
+
+    let message = `Actividad revisada: ${correct} de ${tasks.length} correctas.`;
+    if (unanswered) message += ` Te faltan ${unanswered} por responder.`;
+    else if (correct === tasks.length) message += ' ¡Muy buen trabajo!';
+    else message += ' Lee las explicaciones, corrige y vuelve a comprobar.';
+    updateProgress(message);
+    (firstToReview || section.querySelector('.btnrow'))?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function resetWorkbook() {
+    $$('input[type="radio"], input[type="checkbox"]').forEach(el => { el.checked = false; });
+    $$('input[type="number"], input[type="text"]').forEach(el => { if (el.id !== 'studentName') el.value = ''; });
+    $$('select').forEach(el => { el.selectedIndex = 0; });
+    $$('.feedback').forEach(el => { el.className = 'feedback'; el.textContent = ''; });
+    completed.clear();
+    updateProgress('Se reinició el cuadernillo. ¡Puedes comenzar de nuevo!');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Delegación de eventos: funciona aunque el navegador tarde en cargar algún control.
+  document.addEventListener('click', event => {
+    const checkButton = event.target.closest('[data-check]');
+    if (checkButton) return checkSection(checkButton.dataset.check);
+    const actionButton = event.target.closest('[data-action]');
+    if (!actionButton) return;
+    if (actionButton.dataset.action === 'reset') resetWorkbook();
+    if (actionButton.dataset.action === 'print') window.print();
+  });
+
+  updateProgress('Aún no has comprobado respuestas. ¡Comienza con la primera actividad!');
+})();
+</script>
+</body>
+</html>
